@@ -2,7 +2,7 @@ const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
 const STORAGE = "elan-academy-v1";
 const COURSE_IDS = ["math", "physics", "chemistry", "biology", "literature", "english", "history", "it"];
-const DEFAULT_STATE = { completed: 0, sessions: [], documents: [], saved: [], dark: false };
+const DEFAULT_STATE = { completed: 0, sessions: [], documents: [], saved: [], dark: false, profile: { name: "Học viên", grade: "" }, attempts: [] };
 
 function loadState() {
   try {
@@ -60,7 +60,13 @@ function updateStats() {
   $("#progressBar").style.width = percent + "%";
   $("#lessonCount").textContent = state.completed;
   $("#bigProgress").textContent = percent + "%";
-  $("#goalCaption").textContent = state.completed >= 5
+  if ($("#profileLessons")) $("#profileLessons").textContent = state.completed;
+  if ($("#profileTests")) $("#profileTests").textContent = state.attempts.length;
+  const average = state.attempts.length
+    ? Math.round(state.attempts.reduce((sum, item) => sum + item.score / item.total * 10, 0) / state.attempts.length * 10) / 10
+    : null;
+  if ($("#profileAverage")) $("#profileAverage").textContent = average === null ? "—" : average.toFixed(1);
+  if ($("#goalCaption")) $("#goalCaption").textContent = state.completed >= 5
     ? "Đã hoàn thành mục tiêu tuần"
     : "Còn " + (5 - state.completed) + " bài học để đạt mục tiêu";
   const completeButton = $("#completeLesson");
@@ -450,3 +456,69 @@ renderSaved();
 updateStats();
 renderSessions();
 renderDocuments();
+
+/* SmartStudy profile and assessment history */
+function renderProfile() {
+  const name = state.profile.name || "Học viên";
+  const grade = state.profile.grade || "Chưa cập nhật lớp học";
+  if ($("#studentNameHeading")) $("#studentNameHeading").textContent = name + ".";
+  if ($("#studentNameSmall")) $("#studentNameSmall").textContent = name;
+  if ($("#studentGradeSmall")) $("#studentGradeSmall").textContent = grade === "Chưa cập nhật lớp học" ? "Hồ sơ trên thiết bị" : grade;
+  if ($("#profileName")) $("#profileName").textContent = name;
+  if ($("#profileGrade")) $("#profileGrade").textContent = grade;
+  if ($("#profileAvatar")) $("#profileAvatar").textContent = [...name.trim()][0]?.toLocaleUpperCase("vi") || "H";
+  if ($(".profile-shortcut")) $(".profile-shortcut").textContent = [...name.trim()][0]?.toLocaleUpperCase("vi") || "H";
+}
+function renderAttempts() {
+  const list = $("#attemptList");
+  if (!list) return;
+  list.replaceChildren();
+  $("#attemptCount").textContent = state.attempts.length + " lượt làm";
+  if (!state.attempts.length) {
+    const empty = document.createElement("p");
+    empty.className = "empty-state";
+    empty.textContent = "Chưa có kết quả. Hoàn thành bài kiểm tra đầu tiên để xem lịch sử.";
+    list.append(empty);
+    return;
+  }
+  state.attempts.forEach((attempt) => {
+    const row = document.createElement("div");
+    row.className = "attempt-row";
+    const score = document.createElement("div");
+    score.className = "attempt-score";
+    score.textContent = attempt.score + "/" + attempt.total;
+    const info = document.createElement("div");
+    const title = document.createElement("b");
+    title.textContent = "Bài kiểm tra kiến thức tổng hợp";
+    const date = document.createElement("small");
+    const parsed = new Date(attempt.date);
+    date.textContent = Number.isNaN(parsed.getTime()) ? "Ngày không xác định" :
+      new Intl.DateTimeFormat("vi-VN", { dateStyle: "medium", timeStyle: "short" }).format(parsed);
+    info.append(title, date);
+    row.append(score, info);
+    list.append(row);
+  });
+}
+$("#startExam")?.addEventListener("click", () => $("#startQuiz").click());
+$("#editProfile")?.addEventListener("click", () => {
+  $("#profileNameInput").value = state.profile.name || "";
+  $("#profileGradeInput").value = state.profile.grade || "";
+  $("#profileModal").showModal();
+});
+$("#profileForm")?.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const name = $("#profileNameInput").value.trim();
+  const grade = $("#profileGradeInput").value.trim();
+  if (!name) {
+    toast("Vui lòng nhập tên hiển thị.");
+    return;
+  }
+  state.profile = { name: name.slice(0, 40), grade: grade.slice(0, 30) };
+  if (persist()) {
+    renderProfile();
+    $("#profileModal").close();
+    toast("Đã cập nhật hồ sơ trên thiết bị.");
+  }
+});
+renderProfile();
+renderAttempts();
