@@ -294,6 +294,12 @@ $("#quizNext").addEventListener("click", () => {
   $("#quizContent").innerHTML = '<p class="quiz-question">Kết quả: <b></b> câu trả lời đúng. Hãy tiếp tục luyện tập để củng cố kiến thức.</p>';
   $("#quizContent .quiz-question b").textContent = quizScore + "/" + quiz.length;
   $("#quizNext").hidden = true;
+  state.attempts.unshift({ score: quizScore, total: quiz.length, date: new Date().toISOString() });
+  state.attempts = state.attempts.slice(0, 100);
+  persist();
+  renderAttempts();
+  updateStats();
+  toast("Đã lưu kết quả kiểm tra trên thiết bị này.");
 });
 
 $("#quizModal").addEventListener("close", () => {
