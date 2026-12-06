@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#101d35">
-  <meta name="description" content="SmartLearning – nền tảng học tập hiện đại, khơi mở tri thức và kiến tạo tương lai.">
-  <title>SmartLearning — Nền tảng học tập thông minh</title>
+  <meta name="description" content="SmartStudy – nền tảng học tập hiện đại, khơi mở tri thức và kiến tạo tương lai.">
+  <title>SmartStudy — Nền tảng học tập thông minh</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -15,7 +15,7 @@
   <div class="app-shell">
     <aside class="sidebar" id="sidebar">
       <a class="brand" href="#home" aria-label="SmartStudy trang chủ">
-        <span class="brand-mark">S</span><span class="brand-copy"><b>SmartLearning</b><small>LEARNING PLATFORM</small></span>
+        <span class="brand-mark">S</span><span class="brand-copy"><b>SmartStudy</b><small>SMART LEARNING</small></span>
       </a>
       <div class="side-label">KHÔNG GIAN HỌC TẬP</div>
       <nav class="side-nav" aria-label="Điều hướng chính">
@@ -25,15 +25,19 @@
         <a class="nav-link" href="#practice"><span class="nav-icon">✎</span> Luyện tập</a>
         <a class="nav-link" href="#documents"><span class="nav-icon">▱</span> Tài liệu</a>
         <a class="nav-link" href="#schedule"><span class="nav-icon">▦</span> Lịch học</a>
+        <a class="nav-link" href="#tests"><span class="nav-icon">✓</span> Kiểm tra</a>
+        <a class="nav-link" href="#ai-tutor"><span class="nav-icon">✧</span> AI Tutor</a>
       </nav>
       <div class="side-label side-label-spaced">CÁ NHÂN</div>
       <nav class="side-nav">
         <a class="nav-link" href="#progress"><span class="nav-icon">◷</span> Tiến độ học tập</a>
         <a class="nav-link" href="#saved"><span class="nav-icon">♡</span> Đã lưu</a>
+        <a class="nav-link" href="#leaderboard"><span class="nav-icon">♜</span> Xếp hạng</a>
+        <a class="nav-link" href="#profile"><span class="nav-icon">◉</span> Hồ sơ</a>
       </nav>
       <div class="sidebar-bottom">
         <div class="upgrade-card"><span class="upgrade-star">✧</span><b>Học tập có định hướng</b><p>Mỗi ngày một bước tiến nhỏ, mỗi tuần một thành tựu mới.</p><a href="#schedule">Lập kế hoạch <span>↗</span></a></div>
-        <div class="profile-mini"><div class="avatar">L</div><div><b>Học viên</b><small>Không gian cá nhân</small></div></div>
+        <div class="profile-mini"><div class="avatar">L</div><div><b id="studentNameSmall">Học viên</b><small id="studentGradeSmall">Hồ sơ trên thiết bị</small></div></div>
       </div>
     </aside>
     <button class="sidebar-backdrop" id="sidebarBackdrop" type="button" aria-label="Đóng menu"></button>
@@ -45,17 +49,17 @@
         <div class="top-actions">
           <label class="search-box"><span>⌕</span><input id="globalSearch" type="search" placeholder="Tìm bài học, tài liệu..." aria-label="Tìm kiếm"><kbd>Ctrl K</kbd></label>
           <button class="icon-button theme-toggle" id="themeToggle" aria-label="Đổi giao diện">◐</button>
-          <button class="notification-button" id="notificationButton" type="button" aria-label="Thông báo">♧<i></i></button>
+          <a class="profile-shortcut" href="#profile" aria-label="Hồ sơ cá nhân">L</a><button class="notification-button" id="notificationButton" type="button" aria-label="Thông báo">♧<i></i></button>
         </div>
       </header>
 
       <section class="welcome-row">
-        <div><div class="eyebrow"><span></span> THỨ HAI · HÀNH TRÌNH TRI THỨC</div><h1>Chào mừng trở lại,<br><em>người học chủ động.</em></h1><p class="welcome-sub">Mỗi kiến thức hôm nay là nền tảng cho thành công ngày mai.</p></div>
+        <div><div class="eyebrow"><span></span> THỨ HAI · HÀNH TRÌNH TRI THỨC</div><h1>Chào mừng trở lại,<br><em id="studentNameHeading">người học chủ động.</em></h1><p class="welcome-sub">Một lộ trình rõ ràng, một tiến bộ mỗi ngày.</p></div>
         <div class="date-card"><span class="date-icon">▦</span><div><small>HÔM NAY</small><b id="todayDate">Thứ Hai, 07 tháng 12</b></div></div>
       </section>
 
       <section class="hero-banner">
-        <div class="hero-content"><div class="hero-kicker">YOUR LEARNING JOURNEY</div><h2>Khơi mở tri thức<br>Chinh phục tri thức.</h2><p>Một không gian học tập tinh giản, nơi mục tiêu rõ ràng và tiến bộ được tạo nên mỗi ngày.</p><div class="hero-actions"><a class="btn btn-gold" href="#courses">Khám phá môn học <span>↗</span></a><a class="hero-text-link" href="#library">Khám phá thư viện <span>→</span></a></div></div>
+        <div class="hero-content"><div class="hero-kicker">YOUR LEARNING JOURNEY</div><h2>Học tập thông minh<br>Phát triển không giới hạn.</h2><p>Một không gian học tập tinh giản, nơi mục tiêu rõ ràng và tiến bộ được tạo nên mỗi ngày.</p><div class="hero-actions"><a class="btn btn-gold" href="#courses">Khám phá môn học <span>↗</span></a><a class="hero-text-link" href="#library">Khám phá thư viện <span>→</span></a></div></div>
         <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="art-core"><span>S</span></div><div class="art-dot dot-one"></div><div class="art-dot dot-two"></div><div class="art-caption">LEARN · GROW · ACHIEVE</div></div>
         <div class="hero-index">01 <span>/ 04</span></div>
       </section>
@@ -93,12 +97,53 @@
 
       <section class="panel progress-panel" id="progress"><div class="panel-heading"><div><div class="eyebrow">WEEKLY OVERVIEW</div><h2>Tiến độ của bạn</h2></div><div class="progress-actions"><span class="week-label">Mục tiêu tuần</span><button class="small-action" id="completeLesson" type="button">+ Hoàn thành bài học</button></div></div><div class="progress-bottom"><div><strong id="bigProgress">0%</strong><p>Hoàn thành mục tiêu học tập</p></div><div class="week-bars" aria-label="Tiến độ minh họa"><div><i style="height:32%"></i><small>T2</small></div><div><i style="height:56%"></i><small>T3</small></div><div><i style="height:42%"></i><small>T4</small></div><div><i style="height:72%"></i><small>T5</small></div><div><i style="height:48%"></i><small>T6</small></div><div><i style="height:22%"></i><small>T7</small></div><div><i style="height:12%"></i><small>CN</small></div></div></div><p class="privacy-note">Biểu đồ hiện là minh họa giao diện; số liệu thực sẽ được cập nhật khi bạn đánh dấu hoàn thành bài học.</p></section>
 
-      <footer class="footer"><a class="footer-brand" href="#home">SmartLearning <span>LEARNING</span></a><span>Khơi mở tri thức · Kiến tạo tương lai</span><span>© <span id="year"></span> SmartLearning</span></footer>
+
+      <section class="content-columns feature-columns" aria-label="Công cụ học tập">
+        <section class="panel exam-panel" id="tests">
+          <div class="panel-heading"><div><div class="eyebrow">ASSESSMENT CENTER</div><h2>Kiểm tra & đánh giá</h2></div><span class="panel-mark">✓</span></div>
+          <p class="panel-intro">Bắt đầu bài kiểm tra kiến thức tổng hợp. Kết quả sẽ được lưu trên trình duyệt này.</p>
+          <div class="exam-card">
+            <div class="exam-badge">BÀI KIỂM TRA MẪU</div><h3>Kiểm tra nhanh kiến thức KHTN & Toán – Tiếng Anh</h3>
+            <p>5 câu hỏi · Trắc nghiệm ABCD · Có giải thích đáp án</p>
+            <button class="btn btn-primary" id="startExam" type="button">Bắt đầu kiểm tra <span>→</span></button>
+          </div>
+          <div class="panel-subheading"><b>Lịch sử kết quả</b><span id="attemptCount">0 lượt làm</span></div>
+          <div class="attempt-list" id="attemptList"><p class="empty-state">Chưa có kết quả. Hoàn thành bài kiểm tra đầu tiên để xem lịch sử.</p></div>
+        </section>
+        <section class="panel ai-panel" id="ai-tutor">
+          <div class="panel-heading"><div><div class="eyebrow">AI LEARNING ASSISTANT</div><h2>AI Tutor</h2></div><span class="panel-mark">✧</span></div>
+          <p class="panel-intro">Trợ lý học tập có thể hỗ trợ giải thích kiến thức, phân tích bài làm và xây dựng kế hoạch học tập khi được kết nối mô hình AI.</p>
+          <div class="ai-status"><span class="status-dot"></span><div><b>Chưa kết nối mô hình AI</b><small>Chưa cấu hình API hoặc máy chủ trung gian cho dự án.</small></div></div>
+          <div class="ai-capabilities">
+            <div><span>01</span><b>Giải thích từng bước</b><small>Diễn giải phương pháp và kiến thức nền</small></div>
+            <div><span>02</span><b>Phân tích lỗi sai</b><small>Chỉ ra lỗ hổng kiến thức từ bài làm</small></div>
+            <div><span>03</span><b>Lập kế hoạch học</b><small>Đề xuất lộ trình theo mục tiêu</small></div>
+          </div>
+          <p class="privacy-note">AI Tutor hiện chưa gửi hoặc xử lý hội thoại. Không nhập dữ liệu cá nhân nhạy cảm vào khu vực này.</p>
+        </section>
+      </section>
+
+      <section class="content-columns feature-columns">
+        <section class="panel leaderboard-panel" id="leaderboard">
+          <div class="panel-heading"><div><div class="eyebrow">LEARNING COMMUNITY</div><h2>Bảng xếp hạng</h2></div><span class="panel-mark">♜</span></div>
+          <div class="empty-community"><div class="community-icon">◎</div><b>Bảng xếp hạng chưa khả dụng</b><p>Xếp hạng toàn hệ thống cần tài khoản học sinh, máy chủ và cơ sở dữ liệu dùng chung. SmartStudy không tạo thứ hạng giả từ dữ liệu mẫu.</p></div>
+        </section>
+        <section class="panel profile-panel" id="profile">
+          <div class="panel-heading"><div><div class="eyebrow">MY LEARNING ID</div><h2>Hồ sơ cá nhân</h2></div><button class="small-action" id="editProfile" type="button">Chỉnh sửa</button></div>
+          <div class="profile-summary"><div class="profile-avatar" id="profileAvatar">H</div><div><h3 id="profileName">Học viên</h3><p id="profileGrade">Chưa cập nhật lớp học</p></div></div>
+          <div class="profile-facts"><div><small>Bài học hoàn thành</small><b id="profileLessons">0</b></div><div><small>Bài kiểm tra</small><b id="profileTests">0</b></div><div><small>Điểm trung bình</small><b id="profileAverage">—</b></div></div>
+          <p class="privacy-note">Thông tin hồ sơ được lưu cục bộ trên thiết bị. Đây không phải tài khoản đăng nhập và chưa đồng bộ giữa các thiết bị.</p>
+        </section>
+      </section>
+
+      <footer class="footer"><a class="footer-brand" href="#home">SmartStudy <span>LEARNING</span></a><span>Khơi mở tri thức · Kiến tạo tương lai</span><span>© <span id="year"></span> SmartStudy</span></footer>
     </main>
   </div>
 
   <dialog class="modal" id="quizModal"><form method="dialog" class="modal-card"><button class="modal-close" aria-label="Đóng">×</button><div class="eyebrow">QUICK KNOWLEDGE CHECK</div><h2 id="quizTitle">Thử thách kiến thức</h2><div id="quizContent"></div><div class="modal-actions"><button class="btn btn-outline" value="cancel">Đóng</button><button class="btn btn-primary" id="quizNext" type="button">Tiếp tục</button></div></form></dialog>
   <dialog class="modal" id="sessionModal"><form method="dialog" class="modal-card" id="sessionForm"><button class="modal-close" aria-label="Đóng">×</button><div class="eyebrow">PLAN YOUR WEEK</div><h2>Thêm buổi học</h2><label class="field-label">Tên buổi học<input required id="sessionName" placeholder="Ví dụ: Ôn tập Sinh học"></label><div class="form-row"><label class="field-label">Ngày<input required id="sessionDate" type="date"></label><label class="field-label">Giờ<input required id="sessionTime" type="time"></label></div><div class="modal-actions"><button class="btn btn-outline" value="cancel">Hủy</button><button class="btn btn-primary" type="submit">Lưu lịch học</button></div></form></dialog>
+
+  <dialog class="modal" id="profileModal"><form method="dialog" class="modal-card" id="profileForm"><button class="modal-close" aria-label="Đóng">×</button><div class="eyebrow">PERSONAL LEARNING PROFILE</div><h2>Cập nhật hồ sơ</h2><label class="field-label">Tên hiển thị<input required id="profileNameInput" maxlength="40" placeholder="Tên của bạn"></label><label class="field-label">Lớp học<input id="profileGradeInput" maxlength="30" placeholder="Ví dụ: 8B"></label><p class="privacy-note">Không nhập mật khẩu hoặc thông tin nhạy cảm. Dữ liệu chỉ lưu trên trình duyệt.</p><div class="modal-actions"><button class="btn btn-outline" value="cancel">Hủy</button><button class="btn btn-primary" type="submit">Lưu hồ sơ</button></div></form></dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="app.js"></script>
 </body>
