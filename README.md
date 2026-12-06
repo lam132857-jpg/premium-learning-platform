@@ -1,4 +1,4 @@
-# ÉLAN Academy — Premium Learning Platform
+# SmartStudy — Premium Learning Platform
 
 Website học tập phong cách Premium Modern Education, giao diện tiếng Việt, responsive cho desktop và mobile.
 
