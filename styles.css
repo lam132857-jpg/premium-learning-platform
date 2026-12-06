@@ -41,3 +41,56 @@
   .progress-actions .week-label{align-self:flex-end}
   .saved-list{grid-template-columns:1fr}
 }
+
+
+/* SmartLearning: move primary navigation to a full-width top bar */
+.sidebar{
+  position:sticky;
+  inset:auto;
+  top:0;
+  width:100%;
+  height:auto;
+  min-height:76px;
+  padding:12px clamp(18px,4vw,64px);
+  flex-direction:row;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:18px;
+  box-shadow:0 8px 24px rgba(12,25,45,.12);
+}
+.brand{padding:0;gap:10px;flex:0 0 auto;margin-right:auto}
+.brand-mark{width:42px;height:42px;border-radius:12px;font-size:27px}
+.brand-copy b{font-size:17px;letter-spacing:1px}
+.brand-copy small{font-size:8px}
+.side-label,.sidebar-bottom,.sidebar-backdrop{display:none!important}
+.side-nav{display:flex;align-items:center;gap:4px;flex-wrap:nowrap}
+.side-nav+.side-nav{margin-left:0}
+.nav-link{height:42px;padding:0 11px;gap:8px;font-size:11px;white-space:nowrap}
+.nav-link.active{box-shadow:inset 0 -3px #c6a66b}
+.nav-icon{font-size:17px;width:18px}
+.main-content{margin-left:0;width:100%;max-width:none;padding:0 clamp(22px,4vw,68px) 38px}
+.menu-button{display:none!important}
+@media(max-width:1180px){
+  .sidebar{gap:10px 18px}
+  .brand{flex-basis:100%;margin-right:0}
+  .side-nav{flex-wrap:wrap}
+  .side-nav+.side-nav{margin-left:auto}
+}
+@media(max-width:900px){
+  .sidebar{position:sticky;transform:none;padding:12px 20px;gap:8px}
+  .sidebar.open{transform:none}
+  .main-content{margin:0;width:100%;padding:0 22px 28px}
+  .side-nav{flex:1 1 100%;overflow-x:auto;overflow-y:hidden;flex-wrap:nowrap;padding-bottom:2px;scrollbar-width:thin}
+  .side-nav+.side-nav{margin-left:0}
+  .nav-link{flex:0 0 auto}
+}
+@media(max-width:640px){
+  .sidebar{padding:11px 15px;gap:7px}
+  .brand{flex-basis:100%}
+  .brand-mark{width:38px;height:38px}
+  .brand-copy b{font-size:16px}
+  .main-content{padding:0 15px 22px}
+  .side-nav{gap:3px}
+  .nav-link{height:38px;padding:0 10px;font-size:10px}
+  .nav-icon{font-size:15px}
+}
