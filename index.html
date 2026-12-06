@@ -33,18 +33,19 @@
       </nav>
       <div class="sidebar-bottom">
         <div class="upgrade-card"><span class="upgrade-star">✧</span><b>Học tập có định hướng</b><p>Mỗi ngày một bước tiến nhỏ, mỗi tuần một thành tựu mới.</p><a href="#schedule">Lập kế hoạch <span>↗</span></a></div>
-        <div class="profile-mini"><div class="avatar">L</div><div><b>Học viên</b><small>Không gian cá nhân</small></div><button class="icon-button" aria-label="Tùy chọn">···</button></div>
+        <div class="profile-mini"><div class="avatar">L</div><div><b>Học viên</b><small>Không gian cá nhân</small></div></div>
       </div>
     </aside>
+    <button class="sidebar-backdrop" id="sidebarBackdrop" type="button" aria-label="Đóng menu"></button>
 
     <main class="main-content" id="home">
       <header class="topbar">
         <button class="menu-button" id="menuButton" aria-label="Mở menu">☰</button>
         <div class="breadcrumb">Không gian học tập <span>/</span> <b>Tổng quan</b></div>
         <div class="top-actions">
-          <label class="search-box"><span>⌕</span><input id="globalSearch" type="search" placeholder="Tìm bài học, tài liệu..." aria-label="Tìm kiếm"><kbd>⌘ K</kbd></label>
+          <label class="search-box"><span>⌕</span><input id="globalSearch" type="search" placeholder="Tìm bài học, tài liệu..." aria-label="Tìm kiếm"><kbd>Ctrl K</kbd></label>
           <button class="icon-button theme-toggle" id="themeToggle" aria-label="Đổi giao diện">◐</button>
-          <button class="notification-button" aria-label="Thông báo">♧<i></i></button>
+          <button class="notification-button" id="notificationButton" type="button" aria-label="Thông báo">♧<i></i></button>
         </div>
       </header>
 
@@ -66,17 +67,19 @@
         <article class="stat-card"><div class="stat-top"><span>MỤC TIÊU TUẦN</span><span class="stat-icon blue">✧</span></div><div class="stat-value"><b id="goalValue">5</b><small class="stat-unit">buổi học</small></div><p id="goalCaption">Thiết lập nhịp học đều đặn</p></article>
       </section>
 
-      <div class="section-heading" id="courses"><div><div class="eyebrow">LEARNING PATHS</div><h2>Không gian môn học</h2><p>Chọn lĩnh vực bạn muốn khám phá hôm nay.</p></div><a class="view-all" href="#coursesGrid">Tất cả môn học <span>→</span></a></div>
+      <div class="section-heading" id="courses"><div><div class="eyebrow">LEARNING PATHS</div><h2>Không gian môn học</h2><p id="courseSearchStatus">Chọn lĩnh vực bạn muốn khám phá hôm nay.</p></div><a class="view-all" href="#coursesGrid">Tất cả môn học <span>→</span></a></div>
       <div class="course-grid" id="coursesGrid">
-        <a class="course-card course-math" href="#practice" data-search="toán học đại số hình học"><div class="course-head"><span class="course-symbol">∑</span><span class="course-arrow">↗</span></div><div><small>01 · LOGIC & REASONING</small><h3>Toán học</h3><p>Đại số · Hình học · Tư duy logic</p></div></a>
-        <a class="course-card course-physics" href="#library" data-search="vật lý vật lí cơ học năng lượng"><div class="course-head"><span class="course-symbol">⌁</span><span class="course-arrow">↗</span></div><div><small>02 · MATTER & ENERGY</small><h3>Vật lý</h3><p>Chuyển động · Lực · Năng lượng</p></div></a>
-        <a class="course-card course-chemistry" href="#library" data-search="hóa học nguyên tử phản ứng"><div class="course-head"><span class="course-symbol">⚗</span><span class="course-arrow">↗</span></div><div><small>03 · ELEMENTS & CHANGE</small><h3>Hóa học</h3><p>Nguyên tử · Phản ứng · Hợp chất</p></div></a>
-        <a class="course-card course-biology" href="#library" data-search="sinh học tế bào cơ thể sinh thái"><div class="course-head"><span class="course-symbol">❋</span><span class="course-arrow">↗</span></div><div><small>04 · LIFE SCIENCES</small><h3>Sinh học</h3><p>Tế bào · Cơ thể · Sinh thái học</p></div></a>
-        <a class="course-card course-literature" href="#library" data-search="ngữ văn văn học đọc hiểu"><div class="course-head"><span class="course-symbol">Aa</span><span class="course-arrow">↗</span></div><div><small>05 · LANGUAGE & ARTS</small><h3>Ngữ văn</h3><p>Đọc hiểu · Tiếng Việt · Làm văn</p></div></a>
-        <a class="course-card course-english" href="#practice" data-search="tiếng anh english grammar vocabulary"><div class="course-head"><span class="course-symbol">A</span><span class="course-arrow">↗</span></div><div><small>06 · GLOBAL LANGUAGE</small><h3>Tiếng Anh</h3><p>Từ vựng · Ngữ pháp · Giao tiếp</p></div></a>
-        <a class="course-card course-history" href="#library" data-search="lịch sử địa lý lịch sử địa lí"><div class="course-head"><span class="course-symbol">⌖</span><span class="course-arrow">↗</span></div><div><small>07 · PEOPLE & PLACES</small><h3>Lịch sử & Địa lý</h3><p>Lịch sử · Địa lý · Văn hóa</p></div></a>
-        <a class="course-card course-it" href="#library" data-search="tin học công nghệ lập trình"><div class="course-head"><span class="course-symbol">⌘</span><span class="course-arrow">↗</span></div><div><small>08 · DIGITAL WORLD</small><h3>Tin học</h3><p>Công nghệ · Dữ liệu · Lập trình</p></div></a>
+        <a class="course-card course-math" data-course-id="math" href="#practice" data-search="toán học đại số hình học"><div class="course-head"><span class="course-symbol">∑</span><span class="course-arrow">↗</span></div><div><small>01 · LOGIC & REASONING</small><h3>Toán học</h3><p>Đại số · Hình học · Tư duy logic</p></div></a>
+        <a class="course-card course-physics" data-course-id="physics" href="#library" data-search="vật lý vật lí cơ học năng lượng"><div class="course-head"><span class="course-symbol">⌁</span><span class="course-arrow">↗</span></div><div><small>02 · MATTER & ENERGY</small><h3>Vật lý</h3><p>Chuyển động · Lực · Năng lượng</p></div></a>
+        <a class="course-card course-chemistry" data-course-id="chemistry" href="#library" data-search="hóa học nguyên tử phản ứng"><div class="course-head"><span class="course-symbol">⚗</span><span class="course-arrow">↗</span></div><div><small>03 · ELEMENTS & CHANGE</small><h3>Hóa học</h3><p>Nguyên tử · Phản ứng · Hợp chất</p></div></a>
+        <a class="course-card course-biology" data-course-id="biology" href="#library" data-search="sinh học tế bào cơ thể sinh thái"><div class="course-head"><span class="course-symbol">❋</span><span class="course-arrow">↗</span></div><div><small>04 · LIFE SCIENCES</small><h3>Sinh học</h3><p>Tế bào · Cơ thể · Sinh thái học</p></div></a>
+        <a class="course-card course-literature" data-course-id="literature" href="#library" data-search="ngữ văn văn học đọc hiểu"><div class="course-head"><span class="course-symbol">Aa</span><span class="course-arrow">↗</span></div><div><small>05 · LANGUAGE & ARTS</small><h3>Ngữ văn</h3><p>Đọc hiểu · Tiếng Việt · Làm văn</p></div></a>
+        <a class="course-card course-english" data-course-id="english" href="#practice" data-search="tiếng anh english grammar vocabulary"><div class="course-head"><span class="course-symbol">A</span><span class="course-arrow">↗</span></div><div><small>06 · GLOBAL LANGUAGE</small><h3>Tiếng Anh</h3><p>Từ vựng · Ngữ pháp · Giao tiếp</p></div></a>
+        <a class="course-card course-history" data-course-id="history" href="#library" data-search="lịch sử địa lý lịch sử địa lí"><div class="course-head"><span class="course-symbol">⌖</span><span class="course-arrow">↗</span></div><div><small>07 · PEOPLE & PLACES</small><h3>Lịch sử & Địa lý</h3><p>Lịch sử · Địa lý · Văn hóa</p></div></a>
+        <a class="course-card course-it" data-course-id="it" href="#library" data-search="tin học công nghệ lập trình"><div class="course-head"><span class="course-symbol">⌘</span><span class="course-arrow">↗</span></div><div><small>08 · DIGITAL WORLD</small><h3>Tin học</h3><p>Công nghệ · Dữ liệu · Lập trình</p></div></a>
       </div>
+
+      <section class="panel saved-panel" id="saved"><div class="panel-heading"><div><div class="eyebrow">YOUR SHORTLIST</div><h2>Môn học đã lưu</h2></div><span class="panel-mark">♡</span></div><div class="saved-list" id="savedList"><p class="empty-state">Bạn chưa lưu môn học nào. Nhấn biểu tượng ngôi sao trên thẻ môn học để lưu nhanh.</p></div></section>
 
       <section class="content-columns">
         <div class="panel library-panel" id="library"><div class="panel-heading"><div><div class="eyebrow">KNOWLEDGE HUB</div><h2>Thư viện kiến thức</h2></div><span class="panel-mark">✧</span></div><p class="panel-intro">Hệ thống hóa kiến thức, kết nối các chủ đề và ghi nhớ sâu hơn.</p><div class="resource-list"><a href="#practice"><span class="resource-icon violet">▤</span><span><b>Bài học & chuyên đề</b><small>Nội dung theo từng môn học</small></span><span class="resource-arrow">↗</span></a><a href="#library"><span class="resource-icon green">⌘</span><span><b>Sơ đồ tư duy</b><small>Tổng hợp kiến thức trực quan</small></span><span class="resource-arrow">↗</span></a><a href="#library"><span class="resource-icon orange">ƒ</span><span><b>Công thức & ghi nhớ</b><small>Hệ thống công thức trọng tâm</small></span><span class="resource-arrow">↗</span></a><a href="#library"><span class="resource-icon blue">Aa</span><span><b>Từ điển học thuật</b><small>Thuật ngữ và từ vựng chuyên môn</small></span><span class="resource-arrow">↗</span></a></div></div>
@@ -88,7 +91,7 @@
         <div class="panel documents-panel" id="documents"><div class="panel-heading"><div><div class="eyebrow">MY MATERIALS</div><h2>Tài liệu của tôi</h2></div><label class="small-action upload-action">+ Tải tài liệu<input type="file" id="fileInput" multiple accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt"></label></div><p class="panel-intro">Lưu danh sách tài liệu trên thiết bị này để truy cập nhanh.</p><div class="document-list" id="documentList"><div class="empty-state">Chưa có tài liệu nào được thêm.</div></div><p class="privacy-note">Tệp được chọn không tải lên máy chủ; danh sách chỉ lưu trên trình duyệt này.</p></div>
       </section>
 
-      <section class="panel progress-panel" id="progress"><div class="panel-heading"><div><div class="eyebrow">WEEKLY OVERVIEW</div><h2>Tiến độ của bạn</h2></div><span class="week-label">Mục tiêu tuần</span></div><div class="progress-bottom"><div><strong id="bigProgress">0%</strong><p>Hoàn thành mục tiêu học tập</p></div><div class="week-bars" aria-label="Tiến độ minh họa"><div><i style="height:32%"></i><small>T2</small></div><div><i style="height:56%"></i><small>T3</small></div><div><i style="height:42%"></i><small>T4</small></div><div><i style="height:72%"></i><small>T5</small></div><div><i style="height:48%"></i><small>T6</small></div><div><i style="height:22%"></i><small>T7</small></div><div><i style="height:12%"></i><small>CN</small></div></div></div><p class="privacy-note">Biểu đồ hiện là minh họa giao diện; số liệu thực sẽ được cập nhật khi bạn đánh dấu hoàn thành bài học.</p></section>
+      <section class="panel progress-panel" id="progress"><div class="panel-heading"><div><div class="eyebrow">WEEKLY OVERVIEW</div><h2>Tiến độ của bạn</h2></div><div class="progress-actions"><span class="week-label">Mục tiêu tuần</span><button class="small-action" id="completeLesson" type="button">+ Hoàn thành bài học</button></div></div><div class="progress-bottom"><div><strong id="bigProgress">0%</strong><p>Hoàn thành mục tiêu học tập</p></div><div class="week-bars" aria-label="Tiến độ minh họa"><div><i style="height:32%"></i><small>T2</small></div><div><i style="height:56%"></i><small>T3</small></div><div><i style="height:42%"></i><small>T4</small></div><div><i style="height:72%"></i><small>T5</small></div><div><i style="height:48%"></i><small>T6</small></div><div><i style="height:22%"></i><small>T7</small></div><div><i style="height:12%"></i><small>CN</small></div></div></div><p class="privacy-note">Biểu đồ hiện là minh họa giao diện; số liệu thực sẽ được cập nhật khi bạn đánh dấu hoàn thành bài học.</p></section>
 
       <footer class="footer"><a class="footer-brand" href="#home">SmartStudy <span>LEARNING</span></a><span>Khơi mở tri thức · Kiến tạo tương lai</span><span>© <span id="year"></span> SmartStudy</span></footer>
     </main>
