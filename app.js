@@ -1,20 +1,29 @@
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
 const STORAGE = "elan-academy-v1";
-const DEFAULT_STATE = { completed: 0, sessions: [], documents: [], dark: false };
+const COURSE_IDS = ["math", "physics", "chemistry", "biology", "literature", "english", "history", "it"];
+const DEFAULT_STATE = { completed: 0, sessions: [], documents: [], saved: [], dark: false };
 
 function loadState() {
   try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE) || "null");
+    const raw = localStorage.getItem(STORAGE);
+    const saved = raw ? JSON.parse(raw) : null;
     if (!saved || typeof saved !== "object" || Array.isArray(saved)) return { ...DEFAULT_STATE };
     return {
-      completed: Number.isFinite(Number(saved.completed)) ? Math.max(0, Math.min(5, Math.floor(Number(saved.completed)))) : 0,
+      completed: Number.isFinite(Number(saved.completed))
+        ? Math.max(0, Math.min(5, Math.floor(Number(saved.completed)))) : 0,
       sessions: Array.isArray(saved.sessions) ? saved.sessions.filter((item) =>
-        item && typeof item.name === "string" && typeof item.date === "string" && typeof item.time === "string"
-      ) : [],
+        item && typeof item.name === "string" && typeof item.date === "string" &&
+        typeof item.time === "string" && /^\d{4}-\d{2}-\d{2}$/.test(item.date) &&
+        /^\d{2}:\d{2}$/.test(item.time)
+      ).slice(0, 200) : [],
       documents: Array.isArray(saved.documents) ? saved.documents.filter((item) =>
-        item && typeof item.name === "string" && typeof item.size === "string" && typeof item.type === "string"
-      ) : [],
+        item && typeof item.name === "string" && typeof item.size === "string" &&
+        typeof item.type === "string"
+      ).slice(0, 100) : [],
+      saved: Array.isArray(saved.saved) ? [...new Set(saved.saved.filter((id) =>
+        typeof id === "string" && COURSE_IDS.includes(id)
+      ))] : [],
       dark: saved.dark === true
     };
   } catch (error) {
@@ -25,21 +34,24 @@ function loadState() {
 
 const state = loadState();
 
-function persist() {
+function persist(showError = true) {
   try {
     localStorage.setItem(STORAGE, JSON.stringify(state));
+    return true;
   } catch (error) {
     console.warn("Không thể lưu dữ liệu SmartStudy:", error);
-    toast("Không thể lưu dữ liệu. Hãy kiểm tra dung lượng trình duyệt.");
+    if (showError) toast("Không thể lưu dữ liệu. Hãy kiểm tra dung lượng hoặc quyền lưu trữ của trình duyệt.");
+    return false;
   }
 }
 
 function toast(message) {
   const el = $("#toast");
+  if (!el) return;
   el.textContent = message;
   el.classList.add("show");
   clearTimeout(toast.timer);
-  toast.timer = setTimeout(() => el.classList.remove("show"), 2400);
+  toast.timer = setTimeout(() => el.classList.remove("show"), 2600);
 }
 
 function updateStats() {
@@ -51,7 +63,9 @@ function updateStats() {
   $("#goalCaption").textContent = state.completed >= 5
     ? "Đã hoàn thành mục tiêu tuần"
     : "Còn " + (5 - state.completed) + " bài học để đạt mục tiêu";
-  persist();
+  const completeButton = $("#completeLesson");
+  completeButton.disabled = state.completed >= 5;
+  completeButton.textContent = state.completed >= 5 ? "Đã đạt mục tiêu tuần" : "+ Hoàn thành bài học";
 }
 
 $("#year").textContent = new Date().getFullYear();
@@ -67,31 +81,131 @@ $("#themeToggle").addEventListener("click", () => {
   persist();
 });
 
-$("#menuButton").addEventListener("click", () => $("#sidebar").classList.toggle("open"));
+const sidebar = $("#sidebar");
+const menuButton = $("#menuButton");
+const sidebarBackdrop = $("#sidebarBackdrop");
 
-$$(".nav-link").forEach((link) => link.addEventListener("click", () => {
-  $$(".nav-link").forEach((item) => item.classList.remove("active"));
-  link.classList.add("active");
-  $("#sidebar").classList.remove("open");
-}));
+function closeSidebar() {
+  sidebar.classList.remove("open");
+  document.body.classList.remove("menu-open");
+  menuButton.setAttribute("aria-expanded", "false");
+}
+function toggleSidebar() {
+  const isOpen = sidebar.classList.toggle("open");
+  document.body.classList.toggle("menu-open", isOpen);
+  menuButton.setAttribute("aria-expanded", String(isOpen));
+}
+menuButton.setAttribute("aria-expanded", "false");
+menuButton.addEventListener("click", toggleSidebar);
+sidebarBackdrop.addEventListener("click", closeSidebar);
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") closeSidebar();
+});
+
+function syncActiveNav() {
+  const hash = location.hash || "#home";
+  $$(".nav-link").forEach((link) => {
+    const active = link.getAttribute("href") === hash;
+    link.classList.toggle("active", active);
+    if (active) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  });
+}
+$$(".nav-link").forEach((link) => link.addEventListener("click", closeSidebar));
+window.addEventListener("hashchange", syncActiveNav);
+syncActiveNav();
+
+$("#notificationButton").addEventListener("click", () => {
+  toast("Bạn chưa có thông báo mới.");
+});
+
+const cards = $$(".course-card");
+cards.forEach((card) => {
+  const id = card.dataset.courseId;
+  const wrapper = document.createElement("div");
+  wrapper.className = "course-card-wrap";
+  card.parentNode.insertBefore(wrapper, card);
+  wrapper.append(card);
+
+  const saveButton = document.createElement("button");
+  saveButton.type = "button";
+  saveButton.className = "course-save";
+  saveButton.dataset.courseId = id;
+  saveButton.addEventListener("click", () => {
+    if (state.saved.includes(id)) state.saved = state.saved.filter((item) => item !== id);
+    else state.saved.push(id);
+    persist();
+    renderSaved();
+  });
+  wrapper.append(saveButton);
+});
+
+function renderSaved() {
+  const list = $("#savedList");
+  list.replaceChildren();
+  cards.forEach((card) => {
+    const id = card.dataset.courseId;
+    const saved = state.saved.includes(id);
+    const button = $(".course-save[data-course-id='" + id + "']");
+    button.textContent = saved ? "★" : "☆";
+    button.setAttribute("aria-label", saved ? "Bỏ lưu " + card.querySelector("h3").textContent : "Lưu " + card.querySelector("h3").textContent);
+    button.setAttribute("aria-pressed", String(saved));
+    if (!saved) return;
+
+    const row = document.createElement("div");
+    row.className = "saved-item";
+    const link = document.createElement("a");
+    link.href = card.getAttribute("href");
+    link.textContent = card.querySelector("h3").textContent;
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "remove-item";
+    remove.textContent = "×";
+    remove.setAttribute("aria-label", "Bỏ lưu " + link.textContent);
+    remove.addEventListener("click", () => {
+      state.saved = state.saved.filter((item) => item !== id);
+      persist();
+      renderSaved();
+    });
+    row.append(link, remove);
+    list.append(row);
+  });
+  if (!state.saved.length) {
+    const empty = document.createElement("p");
+    empty.className = "empty-state";
+    empty.textContent = "Bạn chưa lưu môn học nào. Nhấn biểu tượng ngôi sao trên thẻ môn học để lưu nhanh.";
+    list.append(empty);
+  }
+}
 
 const search = $("#globalSearch");
+let lastNoResults = false;
 search.addEventListener("input", () => {
   const query = search.value.trim().toLocaleLowerCase("vi");
   let found = 0;
+  const filterElements = [
+    ...cards.map((card) => card.closest(".course-card-wrap")),
+    ...$$(".resource-list > a"),
+    ...$$("#scheduleList .schedule-item"),
+    ...$$("#documentList .document-item")
+  ];
 
-  $$(".course-card").forEach((card) => {
-    const searchableText = (card.innerText + " " + (card.dataset.search || "")).toLocaleLowerCase("vi");
-    const matches = searchableText.includes(query);
-    card.hidden = Boolean(query) && !matches;
+  filterElements.forEach((element) => {
+    const matches = !query || element.textContent.toLocaleLowerCase("vi").includes(query) ||
+      (element.dataset.search || "").toLocaleLowerCase("vi").includes(query);
+    element.hidden = Boolean(query) && !matches;
     if (matches) found++;
   });
 
-  if (query && found === 0) toast("Không tìm thấy môn học phù hợp.");
+  $("#courseSearchStatus").textContent = query
+    ? "Tìm thấy " + found + " mục phù hợp trên trang."
+    : "Chọn lĩnh vực bạn muốn khám phá hôm nay.";
+  if (query && found === 0 && !lastNoResults) toast("Không tìm thấy nội dung phù hợp.");
+  lastNoResults = Boolean(query && found === 0);
 });
 
 document.addEventListener("keydown", (event) => {
-  if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+  if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
     event.preventDefault();
     search.focus();
   }
@@ -185,7 +299,10 @@ function renderSessions() {
   list.replaceChildren();
 
   if (!state.sessions.length) {
-    list.innerHTML = '<div class="empty-state">Chưa có lịch học. Hãy thêm buổi học đầu tiên.</div>';
+    const empty = document.createElement("div");
+    empty.className = "empty-state";
+    empty.textContent = "Chưa có lịch học. Hãy thêm buổi học đầu tiên.";
+    list.append(empty);
     return;
   }
 
@@ -194,21 +311,22 @@ function renderSessions() {
     .forEach((session) => {
       const row = document.createElement("div");
       row.className = "schedule-item";
-
       const date = new Date(session.date + "T00:00:00");
+      const validDate = !Number.isNaN(date.getTime());
+
       const stamp = document.createElement("div");
       stamp.className = "schedule-date";
-      stamp.textContent = Number.isNaN(date.getTime())
-        ? "—"
-        : new Intl.DateTimeFormat("vi-VN", { day: "2-digit", month: "2-digit" }).format(date);
+      stamp.textContent = validDate
+        ? new Intl.DateTimeFormat("vi-VN", { day: "2-digit", month: "2-digit" }).format(date)
+        : "—";
 
       const info = document.createElement("div");
       const name = document.createElement("b");
       name.textContent = session.name;
       const time = document.createElement("small");
-      const weekday = Number.isNaN(date.getTime())
-        ? "Ngày chưa xác định"
-        : new Intl.DateTimeFormat("vi-VN", { weekday: "short" }).format(date);
+      const weekday = validDate
+        ? new Intl.DateTimeFormat("vi-VN", { weekday: "short" }).format(date)
+        : "Ngày chưa xác định";
       time.textContent = weekday + " · " + session.time;
       info.append(name, time);
 
@@ -216,12 +334,13 @@ function renderSessions() {
       remove.className = "remove-item";
       remove.type = "button";
       remove.textContent = "×";
-      remove.setAttribute("aria-label", "Xóa buổi học");
+      remove.setAttribute("aria-label", "Xóa buổi học " + session.name);
       remove.addEventListener("click", () => {
         const originalIndex = state.sessions.indexOf(session);
         if (originalIndex !== -1) state.sessions.splice(originalIndex, 1);
         persist();
         renderSessions();
+        toast("Đã xóa buổi học.");
       });
 
       row.append(stamp, info, remove);
@@ -230,7 +349,6 @@ function renderSessions() {
 }
 
 $("#addSession").addEventListener("click", () => $("#sessionModal").showModal());
-
 $("#sessionForm").addEventListener("submit", (event) => {
   event.preventDefault();
   const name = $("#sessionName").value.trim();
@@ -241,8 +359,11 @@ $("#sessionForm").addEventListener("submit", (event) => {
     toast("Vui lòng nhập đầy đủ thông tin buổi học.");
     return;
   }
-
-  state.sessions.push({ name, date, time });
+  if (state.sessions.length >= 200) {
+    toast("Bạn đã đạt giới hạn 200 buổi học trên thiết bị này.");
+    return;
+  }
+  state.sessions.push({ name: name.slice(0, 120), date, time });
   persist();
   renderSessions();
   $("#sessionModal").close();
@@ -255,11 +376,14 @@ function renderDocuments() {
   list.replaceChildren();
 
   if (!state.documents.length) {
-    list.innerHTML = '<div class="empty-state">Chưa có tài liệu nào được thêm.</div>';
+    const empty = document.createElement("div");
+    empty.className = "empty-state";
+    empty.textContent = "Chưa có tài liệu nào được thêm.";
+    list.append(empty);
     return;
   }
 
-  state.documents.forEach((doc, index) => {
+  state.documents.forEach((doc) => {
     const row = document.createElement("div");
     row.className = "document-item";
 
@@ -278,11 +402,13 @@ function renderDocuments() {
     remove.className = "remove-item";
     remove.type = "button";
     remove.textContent = "×";
-    remove.setAttribute("aria-label", "Xóa khỏi danh sách");
+    remove.setAttribute("aria-label", "Xóa " + doc.name + " khỏi danh sách");
     remove.addEventListener("click", () => {
-      state.documents.splice(index, 1);
+      const originalIndex = state.documents.indexOf(doc);
+      if (originalIndex !== -1) state.documents.splice(originalIndex, 1);
       persist();
       renderDocuments();
+      toast("Đã xóa tài liệu khỏi danh sách.");
     });
 
     row.append(icon, info, remove);
@@ -292,23 +418,35 @@ function renderDocuments() {
 
 $("#fileInput").addEventListener("change", (event) => {
   const files = [...event.target.files];
-
+  let added = 0;
   files.forEach((file) => {
-    state.documents.push({
-      name: file.name,
-      size: file.size < 1024 * 1024
-        ? Math.max(1, Math.round(file.size / 1024)) + " KB"
-        : (file.size / 1024 / 1024).toFixed(1) + " MB",
-      type: file.name.includes(".") ? file.name.split(".").pop().toUpperCase() : "TỆP"
-    });
+    if (state.documents.length >= 100) return;
+    const type = file.name.includes(".") ? file.name.split(".").pop().toUpperCase() : "TỆP";
+    const size = file.size < 1024 * 1024
+      ? Math.max(1, Math.round(file.size / 1024)) + " KB"
+      : (file.size / 1024 / 1024).toFixed(1) + " MB";
+    const duplicate = state.documents.some((doc) => doc.name === file.name && doc.size === size && doc.type === type);
+    if (duplicate) return;
+    state.documents.push({ name: file.name.slice(0, 240), size, type });
+    added++;
   });
 
   persist();
   renderDocuments();
-  if (files.length) toast("Đã thêm " + files.length + " tài liệu vào danh sách trên thiết bị.");
+  if (added) toast("Đã thêm " + added + " tài liệu vào danh sách trên thiết bị.");
+  else if (files.length) toast("Không có tài liệu mới được thêm. Có thể danh sách đã đủ 100 mục.");
   event.target.value = "";
 });
 
+$("#completeLesson").addEventListener("click", () => {
+  if (state.completed >= 5) return;
+  state.completed++;
+  persist();
+  updateStats();
+  toast("Đã cập nhật tiến độ học tập.");
+});
+
+renderSaved();
 updateStats();
 renderSessions();
 renderDocuments();
