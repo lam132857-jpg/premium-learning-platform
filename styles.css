@@ -2,3 +2,42 @@
 
 /* Keep filtered course cards hidden despite their display:flex rule. */
 .course-card[hidden]{display:none!important}
+
+
+/* SmartStudy stability and responsive refinements */
+.course-card-wrap{position:relative;min-width:0}
+.course-card-wrap[hidden]{display:none!important}
+.course-save{position:absolute;right:12px;bottom:12px;z-index:3;width:32px;height:32px;border:1px solid var(--line);border-radius:50%;background:var(--white);color:#a48853;font-size:18px;line-height:1;cursor:pointer}
+.course-save:hover,.course-save[aria-pressed="true"]{background:#f7f0e3;border-color:#d4bd8e;color:#8d6f37}
+.saved-panel{margin-top:20px}
+.saved-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:16px}
+.saved-item{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:8px}
+.saved-item a{color:var(--ink);font-size:12px;text-decoration:none;font-weight:600}
+.saved-item .remove-item{margin-left:auto}
+.progress-actions{display:flex;align-items:center;gap:12px}
+.progress-actions .small-action:disabled{opacity:.55;cursor:not-allowed}
+.sidebar-backdrop{display:none}
+#courseSearchStatus{min-height:18px}
+.resource-list>a[hidden],.schedule-item[hidden],.document-item[hidden]{display:none!important}
+@media(max-width:1100px){
+  .course-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .top-actions{gap:10px}
+  .search-box{width:220px}
+}
+@media(max-width:900px){
+  body.menu-open{overflow:hidden}
+  .sidebar-backdrop{position:fixed;inset:0;z-index:19;border:0;background:rgba(10,18,32,.42)}
+  body.menu-open .sidebar-backdrop{display:block}
+}
+@media(max-width:640px){
+  .topbar{gap:7px}
+  .breadcrumb{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .top-actions{gap:7px}
+  .search-box{width:min(42vw,190px);height:38px;padding:0 9px;border:1px solid var(--line);background:var(--white)}
+  .search-box input{display:block;font-size:11px}
+  .search-box kbd{display:none}
+  .search-box>span{font-size:18px}
+  .progress-actions{align-items:flex-end;flex-direction:column;gap:7px}
+  .progress-actions .week-label{align-self:flex-end}
+  .saved-list{grid-template-columns:1fr}
+}
